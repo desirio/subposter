@@ -1,8 +1,24 @@
 import { NextResponse } from 'next/server'
+import { headers } from 'next/headers'
 import { createClient } from '@/lib/supabase/server'
 import { getDecryptedTokens, DecryptedTokens } from '@/lib/supabase/social-tokens'
 
+/**
+ * Get the authenticated user. Tries the middleware-forwarded header first
+ * (saves ~700ms Supabase round-trip), falls back to a full Supabase auth call.
+ */
 export async function getAuthenticatedUser() {
+  // Fast path: middleware already authenticated and forwarded the user ID
+  const headersList = await headers()
+  const middlewareUserId = headersList.get('x-user-id')
+  if (middlewareUserId) {
+    return {
+      id: middlewareUserId,
+      email: headersList.get('x-user-email') || undefined,
+    }
+  }
+
+  // Fallback: full Supabase auth call (for routes not covered by middleware)
   const supabase = createClient()
   const {
     data: { user },

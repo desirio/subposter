@@ -4,10 +4,13 @@ import { Readability } from '@mozilla/readability';
 import { JSDOM } from 'jsdom';
 import { SubstackPost } from './types';
 
+const FETCH_TIMEOUT_MS = 8_000;
+
 const parser = new Parser({
   customFields: {
     item: ['content:encoded', 'dc:creator'],
   },
+  timeout: FETCH_TIMEOUT_MS,
 });
 
 function stripHtml(html: string): string {
@@ -61,9 +64,13 @@ export function normalizeFeedUrl(url: string): string {
 async function fetchWithReadability(url: string): Promise<SubstackPost> {
   const cleanUrl = url.split('?')[0];
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   const res = await fetch(cleanUrl, {
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SubPoster/1.0)' },
+    signal: controller.signal,
   });
+  clearTimeout(timeoutId);
   if (!res.ok) throw new Error(`Failed to fetch page: HTTP ${res.status}`);
 
   const html = await res.text();
