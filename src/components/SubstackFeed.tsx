@@ -21,6 +21,10 @@ export default function SubstackFeed({ onPostSelect, selectedPost }: SubstackFee
     setError(null);
     try {
       const res = await fetch(`/api/substack?url=${encodeURIComponent(url)}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(res.status === 504 ? 'Request timed out — try again' : 'Server error — try again');
+      }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to load posts');
       setPosts(data.posts);

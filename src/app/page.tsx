@@ -227,7 +227,7 @@ export default function Home() {
         {activeTab === 'feed' ? (
           /* Feed + Generate layout */
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 h-[calc(100dvh-8rem)] md:h-[calc(100dvh-5.5rem)]">
-            <div className="flex flex-col overflow-hidden min-h-0">
+            <div className="flex flex-col overflow-hidden min-h-0 lg:border-r lg:border-gray-800/40 lg:pr-6">
               <h2 className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-widest">
                 Articles
               </h2>
@@ -248,7 +248,7 @@ export default function Home() {
           /* Agent chat layout */
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 h-[calc(100dvh-8rem)] md:h-[calc(100dvh-5.5rem)]">
             {/* Sidebar: article feed — hidden on mobile unless toggled */}
-            <div className={`lg:col-span-1 flex flex-col overflow-hidden min-h-0 ${
+            <div className={`lg:col-span-1 flex flex-col overflow-hidden min-h-0 lg:border-r lg:border-gray-800/40 lg:pr-6 ${
               showFeedOnMobile ? 'block' : 'hidden lg:flex'
             }`}>
               <h2 className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-widest">

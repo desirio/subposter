@@ -99,7 +99,7 @@ export default function PricingCard({
         {loading ? 'Saving...' : 'Start free trial'}
       </button>
 
-      <p className="text-xs text-gray-600 text-center mt-3">7-day free trial · No card required</p>
+      <p className="text-xs text-gray-600 text-center mt-3">7-day free trial · Cancel anytime</p>
     </div>
   )
 }

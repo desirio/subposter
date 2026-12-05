@@ -4,6 +4,8 @@ import { AgentChatRequest } from '@/lib/types';
 import { getAuthenticatedUser, unauthorizedResponse } from '@/lib/auth-helpers';
 import { checkChatLimit, incrementChatUsage } from '@/lib/usage';
 
+export const maxDuration = 10;
+
 export async function POST(request: NextRequest) {
   const user = await getAuthenticatedUser();
   if (!user) return unauthorizedResponse();

@@ -95,6 +95,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
+  // Forward authenticated user info to route handlers via headers
+  // so they can skip the redundant Supabase auth call
+  request.headers.set('x-user-id', user.id)
+  if (user.email) request.headers.set('x-user-email', user.email)
+
   // --- Rate limiting for authenticated API routes (user-based) ---
   if (pathname.startsWith('/api/')) {
     let matched = false
