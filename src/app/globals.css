@@ -52,54 +52,55 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   filter: invert(0.7);
 }
 
-/* Landing page animations */
-@keyframes float-orb {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.05); }
-  66% { transform: translate(-20px, 20px) scale(0.95); }
+/* Landing page (light, scoped so the dark app is untouched) */
+.landing {
+  --paper: #ffffff;
+  --panel: #f5f5f4;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --rule: #e7e5e4;
+  --mark: #fed7aa;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-landing-sans), system-ui, sans-serif;
+}
+.landing ::selection { background: var(--mark); color: var(--ink); }
+.landing *:focus-visible { --tw-ring-offset-color: var(--paper); }
+.landing-serif { font-family: var(--font-landing-serif), Georgia, serif; }
+
+/* Highlighted passages in the sample article: a marker stroke drawn on load */
+.landing-mark {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  background-size: 100% 72%;
+  padding: 0 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.landing-ref {
+  position: relative;
+  top: -0.15em;
+  margin-left: 0.15em;
+  font-family: var(--font-landing-sans), system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #c2410c;
 }
 
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.05; }
-  50% { opacity: 0.1; }
-}
-
-.animate-float-orb {
-  animation: float-orb 20s ease-in-out infinite;
-}
-
-.animate-float-orb-slow {
-  animation: float-orb 25s ease-in-out infinite;
-}
-
-.animate-float-orb-slower {
-  animation: float-orb 30s ease-in-out infinite;
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
-}
-
-@keyframes breathe-orb {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.06;
+@media (prefers-reduced-motion: no-preference) {
+  .landing-mark {
+    background-size: 0% 72%;
+    animation: landing-mark-draw 0.7s ease-out var(--d, 0s) forwards;
   }
-  50% {
-    transform: translate(-50%, -50%) scale(1.15);
-    opacity: 0.12;
+  .landing-draft {
+    opacity: 0;
+    transform: translateY(6px);
+    animation: landing-draft-in 0.5s ease-out var(--d, 0s) forwards;
   }
 }
-
-.animate-breathe-orb {
-  animation: breathe-orb 8s ease-in-out infinite;
-}
+@keyframes landing-mark-draw { to { background-size: 100% 72%; } }
+@keyframes landing-draft-in { to { opacity: 1; transform: none; } }
