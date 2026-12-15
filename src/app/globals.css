@@ -82,33 +82,37 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   border-bottom: 1px solid var(--rule);
 }
 
-/* The arc behind the hero: a huge ring lit from the top, with a slow sheen running round it */
-.landing-halo {
+/* Hero background: lines fanning out to the platforms (see HeroFan.tsx) */
+.landing-hero-glow {
   position: absolute;
-  left: 50%;
-  top: 4rem;
-  z-index: -1;
-  width: min(1600px, 220vw);
-  aspect-ratio: 1;
-  translate: -50% 0;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 237, 213, 0.1);
-  background: radial-gradient(circle at 50% 0%, rgba(251, 146, 60, 0.09), transparent 42%);
-  box-shadow: 0 -2px 60px rgba(253, 186, 116, 0.1), inset 0 2px 90px rgba(253, 186, 116, 0.07);
+  inset: 0 0 auto 0;
+  z-index: -2;
+  height: 900px;
+  background: radial-gradient(ellipse 60% 55% at 50% 72%, rgba(251, 146, 60, 0.1), transparent 70%);
   pointer-events: none;
 }
-.landing-halo::before {
-  content: '';
+.landing-fan {
+  display: none;
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(from 0deg, transparent 0 62%, rgba(253, 186, 116, 0.75) 75%, transparent 88%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.8;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  translate: -50% 0;
+  pointer-events: none;
 }
+@media (min-width: 1024px) { .landing-fan { display: block; } }
+.landing-fan-line { stroke: rgba(255, 237, 213, 0.16); stroke-width: 1; }
+.landing-fan-pulse { display: none; }
+.landing-fan-dot { fill: rgba(255, 237, 213, 0.3); }
+.landing-fan-mark circle { fill: var(--panel); stroke: var(--rule-strong); stroke-width: 1; }
+.landing-fan-mark { color: var(--muted); }
+.landing-fan-mark text {
+  fill: currentColor;
+  font-family: var(--font-landing-sans), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .landing-glow {
   position: absolute;
   inset: auto 0 -40% 0;
@@ -190,8 +194,22 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
     filter: blur(6px);
     animation: landing-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) forwards;
   }
-  .landing-halo { animation: landing-halo-in 1.8s ease-out both; }
-  .landing-halo::before { animation: landing-spin 16s linear infinite; }
+  .landing-fan-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: landing-draw 1.8s cubic-bezier(0.3, 0.6, 0.2, 1) var(--d, 0s) forwards;
+  }
+  .landing-fan-pulse {
+    display: inline;
+    stroke: #fdba74;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-dasharray: 0.12 2;
+    stroke-dashoffset: 0.12;
+    filter: drop-shadow(0 0 5px rgba(251, 146, 60, 0.9));
+    animation: landing-pulse var(--t, 7s) linear calc(var(--d, 0s) + 1.5s) infinite;
+  }
+  .landing-fan-mark { animation: landing-ping var(--t, 7s) linear calc(var(--d, 0s) + 1.5s) infinite; }
 
   /* A headline that fills in as it scrolls through the viewport */
   @supports (animation-timeline: view()) {
@@ -213,6 +231,14 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   .landing-caret, .landing-dots span { animation: none; }
 }
 @keyframes landing-rise { to { opacity: 1; transform: none; filter: none; } }
-@keyframes landing-halo-in { from { opacity: 0; transform: scale(0.94); } }
-@keyframes landing-spin { to { transform: rotate(360deg); } }
+@keyframes landing-draw { to { stroke-dashoffset: 0; } }
+@keyframes landing-pulse {
+  0% { stroke-dashoffset: 0.12; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  45%, 100% { stroke-dashoffset: -1; }
+}
+@keyframes landing-ping {
+  0%, 40% { color: var(--muted); filter: none; }
+  46% { color: #fdba74; filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.7)); }
+  70%, 100% { color: var(--muted); filter: none; }
+}
 @keyframes landing-scrub { to { background-position: 0 0; } }

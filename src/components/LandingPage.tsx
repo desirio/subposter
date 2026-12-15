@@ -3,6 +3,7 @@ import { Newsreader, Schibsted_Grotesk } from 'next/font/google';
 import { formatPrice, maxAnnualSavingPercent, monthlyAmount, type Currency } from '@/lib/pricing';
 import type { PricingPlan } from '@/lib/types';
 import DraftDemo from './DraftDemo';
+import HeroFan from './HeroFan';
 
 const serif = Newsreader({
   subsets: ['latin'],
@@ -102,7 +103,8 @@ export default function LandingPage({ currency }: { currency: Currency }) {
       <main>
         {/* Hero */}
         <section className="relative isolate overflow-hidden">
-          <div aria-hidden="true" className="landing-halo" />
+          <div aria-hidden="true" className="landing-hero-glow" />
+          <HeroFan />
           <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 text-center sm:px-6 sm:pb-24 sm:pt-28">
             <h1 className="landing-serif mx-auto max-w-4xl text-balance text-[2.75rem] font-medium leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-[5rem]">
               <span className="landing-rise block" style={{ '--d': '0.1s' } as React.CSSProperties}>
