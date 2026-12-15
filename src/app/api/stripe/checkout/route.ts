@@ -4,6 +4,7 @@ import { getAuthenticatedUser, unauthorizedResponse } from '@/lib/auth-helpers'
 import { getUserProfile } from '@/lib/supabase/user-profile'
 import { getStripe } from '@/lib/stripe'
 import type { PricingPlan, BillingInterval } from '@/lib/types'
+import { BASE_CURRENCY, isCurrency, localCurrenciesEnabled, resolveCurrency, type Currency } from '@/lib/pricing'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,7 +30,11 @@ export async function POST(request: Request) {
   if (!user) return unauthorizedResponse()
 
   const body = await request.json()
-  const { plan, interval } = body as { plan: PricingPlan; interval: BillingInterval }
+  const { plan, interval, currency: requestedCurrency } = body as {
+    plan: PricingPlan
+    interval: BillingInterval
+    currency?: string
+  }
 
   if (!['starter', 'plus', 'pro'].includes(plan)) {
     return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
@@ -61,14 +66,35 @@ export async function POST(request: Request) {
       metadata: { userId: user.id, plan },
     }
 
+    // Charge in the currency the plan page showed. A Stripe customer can only ever be
+    // billed in one currency, so a returning customer keeps the one they already have.
+    // While local currencies are off, everyone pays the GBP base price.
+    let currency: Currency = !localCurrenciesEnabled()
+      ? BASE_CURRENCY
+      : isCurrency(requestedCurrency)
+        ? requestedCurrency
+        : resolveCurrency(request.headers)
+
     if (profile?.stripe_customer_id) {
       sessionParams.customer = profile.stripe_customer_id
+      const customer = await stripe.customers.retrieve(profile.stripe_customer_id)
+      if (!customer.deleted && isCurrency(customer.currency)) currency = customer.currency
     } else {
       sessionParams.customer_email = user.email
       sessionParams.customer_creation = 'always'
     }
 
-    const session = await stripe.checkout.sessions.create(sessionParams)
+    let session: Stripe.Checkout.Session
+    try {
+      session = await stripe.checkout.sessions.create({ ...sessionParams, currency })
+    } catch (err) {
+      // The price has no option for this currency yet (see scripts/stripe-sync-currencies.ts).
+      // Fall back to the price's base currency rather than blocking the signup;
+      // Stripe Checkout shows the real amount before the customer pays.
+      if (!(err instanceof Stripe.errors.StripeInvalidRequestError)) throw err
+      console.warn(`Checkout in ${currency} failed, retrying in base currency:`, err.message)
+      session = await stripe.checkout.sessions.create(sessionParams)
+    }
 
     return NextResponse.json({ url: session.url })
   } catch (err) {
