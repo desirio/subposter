@@ -3,7 +3,7 @@ import { Newsreader, Schibsted_Grotesk } from 'next/font/google';
 import { formatPrice, maxAnnualSavingPercent, monthlyAmount, type Currency } from '@/lib/pricing';
 import type { PricingPlan } from '@/lib/types';
 import DraftDemo from './DraftDemo';
-import HeroFan from './HeroFan';
+import HeroFan, { HeroFanCompact } from './HeroFan';
 
 const serif = Newsreader({
   subsets: ['latin'],
@@ -139,6 +139,7 @@ export default function LandingPage({ currency }: { currency: Currency }) {
             </div>
 
             <div className="landing-rise" style={{ '--d': '0.85s' } as React.CSSProperties}>
+              <HeroFanCompact />
               <DraftDemo />
             </div>
           </div>

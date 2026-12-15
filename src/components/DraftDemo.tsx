@@ -116,7 +116,7 @@ export default function DraftDemo() {
   );
 
   return (
-    <figure ref={ref} className="landing-window mt-14 sm:mt-20">
+    <figure ref={ref} className="landing-window lg:mt-20">
       {/* Window bar */}
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[var(--rule)] px-4 py-2 text-[13px] text-[var(--muted)]">
         <span className="truncate">the1percentbetterclub.substack.com</span>

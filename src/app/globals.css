@@ -100,7 +100,19 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   translate: -50% 0;
   pointer-events: none;
 }
-@media (min-width: 1024px) { .landing-fan { display: block; } }
+.landing-fan-compact {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 2rem auto 0;
+  overflow: visible;
+}
+.landing-fan-compact .landing-fan-mark text { font-size: 13px; }
+@media (min-width: 1024px) {
+  .landing-fan { display: block; }
+  .landing-fan-compact { display: none; }
+}
 .landing-fan-line { stroke: rgba(255, 237, 213, 0.16); stroke-width: 1; }
 .landing-fan-pulse { display: none; }
 .landing-fan-dot { fill: rgba(255, 237, 213, 0.3); }
