@@ -1,6 +1,7 @@
 'use client'
 
 import type { PricingPlan } from '@/lib/types'
+import { PLAN_PRICES, formatPrice, monthlyAmount, type Currency } from '@/lib/pricing'
 
 interface PricingFeature {
   text: string
@@ -10,8 +11,7 @@ interface PricingCardProps {
   plan: PricingPlan
   name: string
   subtitle: string
-  monthlyPrice: number
-  annualPrice: number
+  currency: Currency
   isAnnual: boolean
   features: PricingFeature[]
   recommended?: boolean
@@ -24,8 +24,7 @@ export default function PricingCard({
   plan,
   name,
   subtitle,
-  monthlyPrice,
-  annualPrice,
+  currency,
   isAnnual,
   features,
   recommended = false,
@@ -33,10 +32,10 @@ export default function PricingCard({
   onSelect,
   loading = false,
 }: PricingCardProps) {
-  const price = isAnnual ? annualPrice : monthlyPrice
-  const formattedPrice = Number.isInteger(price) ? `${price}` : price.toFixed(2)
+  const formattedPrice = formatPrice(monthlyAmount(plan, currency, isAnnual ? 'annual' : 'monthly'), currency)
   const interval = isAnnual ? '/mo, billed annually' : '/mo'
-  const annualSavings = Math.round((monthlyPrice - annualPrice) * 12)
+  const { monthly, annual } = PLAN_PRICES[plan][currency]
+  const annualSavings = formatPrice(Math.round((monthly * 12 - annual) / 100) * 100, currency)
 
   return (
     <div
@@ -60,12 +59,12 @@ export default function PricingCard({
         <h3 className="text-lg font-display font-semibold text-white">{name}</h3>
         <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>
         <div className="mt-4">
-          <span className="text-4xl font-display font-bold text-white">${formattedPrice}</span>
+          <span className="text-4xl font-display font-bold text-white">{formattedPrice}</span>
           <span className="text-sm text-gray-400 ml-1">{interval}</span>
         </div>
         {isAnnual && (
           <p className="text-xs text-brand-400 mt-1.5 font-medium">
-            Save ${annualSavings}/year
+            Save {annualSavings}/year
           </p>
         )}
       </div>
