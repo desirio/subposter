@@ -2,78 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  color-scheme: dark;
-}
-
-body {
-  @apply bg-gray-950 text-gray-100;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Selection */
-::selection {
-  @apply bg-brand-500/30 text-white;
-}
-
-/* Focus-visible for all interactive elements */
-*:focus-visible {
-  @apply outline-none ring-2 ring-brand-500/60 ring-offset-2 ring-offset-gray-950;
-}
-
-/* Custom scrollbar — dark, slim, unobtrusive */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(55 65 81) transparent;
-}
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(55 65 81);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(75 85 99);
-}
-
-/* Smooth transitions on interactive elements */
-button, a, input, textarea, select {
-  @apply transition-colors duration-150;
-}
-
-/* Better datetime-local inputs in dark mode */
-input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.7);
-}
-
-/* Landing page (light, scoped so the dark app is untouched) */
-.landing {
+/*
+ * Design tokens shared by the landing page and the app: warm graphite surfaces,
+ * cream ink, an orange accent used sparingly, and a dimmed paper sheet for articles.
+ */
+:root {
   --bg: #141311;
   --panel: #1b1916;
   --raised: #24211d;
+  --hover: #2b2823;
   --ink: #eeeae2;
   --muted: #a29b90;
+  --faint: #6f695f;
   --rule: #2c2925;
   --rule-strong: #46413a;
   --accent: #fb923c;
+  --accent-strong: #f97316;
   --sheet: #ddd6c9;
   --sheet-ink: #1c1917;
   --sheet-muted: #6b645b;
   --mark: #fed7aa;
+  --good: #8fcf9f;
+  --bad: #f19a8b;
+  --warn: #e9c46a;
   color-scheme: dark;
+}
+
+body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-landing-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-.landing ::selection { background: rgba(251, 146, 60, 0.35); color: var(--ink); }
-.landing *:focus-visible { --tw-ring-offset-color: var(--bg); }
-.landing-serif { font-family: var(--font-landing-serif), Georgia, serif; }
+
+::selection { background: rgba(251, 146, 60, 0.35); color: var(--ink); }
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 3px; }
+
+button, a, input, textarea, select {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: 150ms;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.75); }
+
+/* Shared controls, so every screen uses the same buttons and fields */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-sm { @apply min-h-9 px-4 text-sm; }
+  .btn-primary { @apply bg-ink text-bg hover:bg-white disabled:hover:bg-ink; }
+  .btn-secondary { @apply border border-rule-strong text-ink hover:bg-raised disabled:hover:bg-transparent; }
+  .btn-ghost { @apply px-3 text-muted hover:bg-raised hover:text-ink; }
+  .btn-danger { @apply border border-rule-strong text-bad hover:border-bad/50 hover:bg-bad/10; }
+
+  .field {
+    @apply w-full rounded-xl border border-rule bg-panel px-3.5 py-2.5 text-[15px] text-ink placeholder:text-faint hover:border-rule-strong focus:border-accent/70 focus:outline-none;
+  }
+  .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .field-hint { @apply mt-1.5 text-sm text-muted; }
+
+  .surface { @apply rounded-2xl border border-rule bg-panel; }
+
+  .chip {
+    @apply inline-flex min-h-9 items-center rounded-full border border-rule px-3.5 text-sm text-muted hover:border-rule-strong hover:text-ink;
+  }
+  .chip[aria-pressed="true"], .chip[aria-checked="true"], .chip[aria-selected="true"] {
+    @apply border-ink/70 bg-raised text-ink;
+  }
+
+  .serif { font-family: var(--font-serif), Georgia, serif; }
+}
+
+/* Landing page */
+.landing {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
 
 .landing-nav {
   background: rgba(20, 19, 17, 0.72);
@@ -120,7 +139,7 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
 .landing-fan-mark { color: var(--muted); }
 .landing-fan-mark text {
   fill: currentColor;
-  font-family: var(--font-landing-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 15px;
   font-weight: 700;
 }
@@ -168,7 +187,7 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   position: relative;
   top: -0.15em;
   margin-left: 0.15em;
-  font-family: var(--font-landing-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   color: #c2410c;
@@ -254,3 +273,12 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   70%, 100% { color: var(--muted); filter: none; }
 }
 @keyframes landing-scrub { to { background-position: 0 0; } }
+
+/* App: loading dots */
+.app-dots { display: inline-flex; gap: 4px; }
+.app-dots span { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.35; }
+@media (prefers-reduced-motion: no-preference) {
+  .app-dots span { animation: landing-dot 1s ease-in-out infinite; }
+  .app-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .app-dots span:nth-child(3) { animation-delay: 0.3s; }
+}

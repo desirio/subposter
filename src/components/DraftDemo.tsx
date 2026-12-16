@@ -142,7 +142,7 @@ export default function DraftDemo() {
         {/* The article, on paper */}
         <article className="landing-sheet rounded-lg px-5 py-7 text-left sm:px-9 sm:py-9">
           <p className="text-sm text-[var(--sheet-muted)]">Mapping Tomorrow, by Alex Lazar</p>
-          <h2 className="landing-serif mt-2 text-[1.75rem] font-medium leading-tight sm:text-[2rem]">
+          <h2 className="serif mt-2 text-[1.75rem] font-medium leading-tight sm:text-[2rem]">
             <a
               href="https://the1percentbetterclub.substack.com/p/how-to-find-your-purpose-within-the"
               target="_blank"
@@ -152,7 +152,7 @@ export default function DraftDemo() {
               How the Holiday Theory helps you find your purpose
             </a>
           </h2>
-          <div className="landing-serif mt-5 space-y-4 text-[1.1875rem] leading-[1.65]">
+          <div className="serif mt-5 space-y-4 text-[1.1875rem] leading-[1.65]">
             <p>
               We don’t do hobbies that do not make us feel productive, improving our body or bank account.{' '}
               {passage(1, 'Anything that the society deems unproductive is automatically classed as a waste of time, and maybe even weird.')}

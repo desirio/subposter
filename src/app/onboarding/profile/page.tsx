@@ -4,15 +4,15 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import OnboardingProgress from '@/components/OnboardingProgress'
 
-const CONTENT_FOCUS_OPTIONS = [
-  'Tech & Software',
-  'Business & Finance',
-  'Lifestyle & Wellness',
-  'Science & Research',
-  'Politics & Culture',
-  'Creative Writing',
+const TOPICS = [
+  'Tech and software',
+  'Business and finance',
+  'Lifestyle and wellness',
+  'Science and research',
+  'Politics and culture',
+  'Creative writing',
   'Education',
-  'Other',
+  'Something else',
 ]
 
 export default function OnboardingProfilePage() {
@@ -27,7 +27,6 @@ export default function OnboardingProfilePage() {
     e.preventDefault()
     setError('')
     setLoading(true)
-
     try {
       const res = await fetch('/api/onboarding/profile', {
         method: 'POST',
@@ -38,103 +37,58 @@ export default function OnboardingProfilePage() {
           content_focus: contentFocus || null,
         }),
       })
-
       if (!res.ok) {
-        const data = await res.json()
-        throw new Error(data.error || 'Failed to save profile')
+        const data = await res.json().catch(() => ({}))
+        throw new Error(data.error || 'Your details weren’t saved.')
       }
-
       router.push('/onboarding/plan')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong')
-    } finally {
+      setError(err instanceof Error ? err.message : 'Your details weren’t saved.')
       setLoading(false)
     }
   }
 
-  function handleSkip() {
-    router.push('/onboarding/plan')
-  }
-
   return (
-    <div className="space-y-8">
+    <div className="w-full max-w-md">
       <OnboardingProgress currentStep={2} />
+      <h1 className="serif mt-8 text-4xl font-medium tracking-[-0.01em]">Where do you publish?</h1>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted">
+        SubPoster lists your latest articles from this address. You can change it later in Settings.
+      </p>
 
-      <div>
-        <h2 className="text-3xl font-display font-bold text-white">Tell us about yourself</h2>
-        <p className="text-gray-400 mt-2">
-          This helps us personalize your content generation. You can always update this later.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
         <div>
-          <label htmlFor="displayName" className="block text-sm font-medium text-gray-300 mb-1.5">
-            Display name
-          </label>
-          <input
-            id="displayName"
-            type="text"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            className="w-full px-4 py-2.5 bg-gray-900 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500/60 transition-colors"
-            placeholder="Your name"
-          />
+          <label htmlFor="substackUrl" className="field-label">Feed or publication address</label>
+          <input id="substackUrl" type="url" inputMode="url" value={substackUrl} onChange={(e) => setSubstackUrl(e.target.value)} placeholder="https://yourname.substack.com" className="field" />
+          <p className="field-hint">Substack, Medium, Ghost, WordPress or any RSS feed.</p>
         </div>
-
         <div>
-          <label htmlFor="substackUrl" className="block text-sm font-medium text-gray-300 mb-1.5">
-            Substack URL
-          </label>
-          <input
-            id="substackUrl"
-            type="url"
-            value={substackUrl}
-            onChange={(e) => setSubstackUrl(e.target.value)}
-            className="w-full px-4 py-2.5 bg-gray-900 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500/60 transition-colors"
-            placeholder="https://yourname.substack.com"
-          />
-          <p className="text-xs text-gray-600 mt-1.5">We&apos;ll use this to pull your content automatically</p>
+          <label htmlFor="displayName" className="field-label">Your name</label>
+          <input id="displayName" value={displayName} onChange={(e) => setDisplayName(e.target.value)} autoComplete="name" className="field" />
         </div>
-
-        <div>
-          <label htmlFor="contentFocus" className="block text-sm font-medium text-gray-300 mb-1.5">
-            Content focus
-          </label>
-          <select
-            id="contentFocus"
-            value={contentFocus}
-            onChange={(e) => setContentFocus(e.target.value)}
-            className="w-full px-4 py-2.5 bg-gray-900 border border-gray-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500/60 transition-colors appearance-none"
-          >
-            <option value="">Select a category</option>
-            {CONTENT_FOCUS_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
+        <fieldset>
+          <legend className="field-label">What do you mostly write about?</legend>
+          <div className="flex flex-wrap gap-2" role="radiogroup">
+            {TOPICS.map((t) => (
+              <button key={t} type="button" role="radio" aria-checked={contentFocus === t} onClick={() => setContentFocus(contentFocus === t ? '' : t)} className="chip">
+                {t}
+              </button>
             ))}
-          </select>
+          </div>
+          <p className="field-hint">Helps the assistant suggest ideas. Optional.</p>
+        </fieldset>
+
+        {error && <p role="alert" className="text-sm text-bad">{error}</p>}
+
+        <div className="flex flex-col gap-2 pt-2 sm:flex-row-reverse sm:justify-between">
+          <button type="submit" disabled={loading} className="btn btn-primary">
+            {loading ? 'Saving…' : 'Continue'}
+          </button>
+          <button type="button" onClick={() => router.push('/onboarding/plan')} className="btn btn-ghost">
+            Skip for now
+          </button>
         </div>
-
-        {error && <p className="text-sm text-red-400">{error}</p>}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full py-3.5 px-6 bg-brand-500 hover:bg-brand-400 disabled:bg-brand-800 disabled:cursor-not-allowed text-white font-display font-semibold rounded-xl transition-all shadow-lg shadow-brand-500/10 hover:shadow-brand-400/20"
-        >
-          {loading ? 'Saving...' : 'Continue'}
-        </button>
       </form>
-
-      <div className="text-center">
-        <button
-          onClick={handleSkip}
-          className="text-gray-600 hover:text-gray-400 text-sm transition-colors"
-        >
-          Skip for now
-        </button>
-      </div>
     </div>
   )
 }

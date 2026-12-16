@@ -5,156 +5,74 @@ import OnboardingProgress from '@/components/OnboardingProgress'
 import PricingCard from '@/components/PricingCard'
 import type { PricingPlan } from '@/lib/types'
 import { maxAnnualSavingPercent, type Currency } from '@/lib/pricing'
-
-const PLANS = [
-  {
-    plan: 'starter' as PricingPlan,
-    name: 'Starter',
-    subtitle: 'For creators getting started',
-    features: [
-      { text: '15 article repurposes/month' },
-      { text: '50 agent chat messages/month' },
-      { text: '3 social accounts' },
-      { text: '1 user' },
-    ],
-  },
-  {
-    plan: 'plus' as PricingPlan,
-    name: 'Plus',
-    subtitle: 'For growing newsletters',
-    recommended: true,
-    features: [
-      { text: '50 article repurposes/month' },
-      { text: '200 agent chat messages/month' },
-      { text: '10 social accounts' },
-      { text: 'Analytics dashboard' },
-      { text: 'Priority support' },
-      { text: '3 users' },
-    ],
-  },
-  {
-    plan: 'pro' as PricingPlan,
-    name: 'Pro',
-    subtitle: 'For teams and agencies',
-    features: [
-      { text: '200 article repurposes/month' },
-      { text: 'Unlimited agent chat messages' },
-      { text: 'Unlimited social accounts' },
-      { text: 'Custom AI voice training' },
-      { text: 'Dedicated support' },
-      { text: 'Unlimited users' },
-    ],
-  },
-]
+import { EVERY_PLAN, PLAN_ORDER } from '@/lib/plans'
 
 export default function PlanPicker({ currency }: { currency: Currency }) {
   const [isAnnual, setIsAnnual] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [chosen, setChosen] = useState<PricingPlan | null>(null)
   const [error, setError] = useState('')
 
   async function handleSelectPlan(plan: PricingPlan) {
     setError('')
-    setLoading(true)
-
+    setChosen(plan)
+    const interval = isAnnual ? 'annual' : 'monthly'
     try {
-      // Save plan selection to profile
       const saveRes = await fetch('/api/onboarding/plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          selected_plan: plan,
-          billing_interval: isAnnual ? 'annual' : 'monthly',
-        }),
+        body: JSON.stringify({ selected_plan: plan, billing_interval: interval }),
       })
+      if (!saveRes.ok) throw new Error((await saveRes.json().catch(() => ({}))).error || 'Your plan wasn’t saved.')
 
-      if (!saveRes.ok) {
-        const data = await saveRes.json()
-        throw new Error(data.error || 'Failed to save plan selection')
-      }
-
-      // Redirect to Stripe Checkout
       const checkoutRes = await fetch('/api/stripe/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          plan,
-          interval: isAnnual ? 'annual' : 'monthly',
-          currency,
-        }),
+        body: JSON.stringify({ plan, interval, currency }),
       })
-
-      if (!checkoutRes.ok) {
-        const data = await checkoutRes.json()
-        throw new Error(data.error || 'Failed to start checkout')
-      }
-
-      const { url } = await checkoutRes.json()
-      window.location.href = url
+      const data = await checkoutRes.json().catch(() => ({}))
+      if (!checkoutRes.ok || !data.url) throw new Error(data.error || 'Checkout couldn’t be opened.')
+      window.location.href = data.url
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong')
-      setLoading(false)
+      const detail = err instanceof Error ? err.message.replace(/\.?$/, '.') : ''
+      setError(`Checkout didn’t open. ${detail} Try again, or contact us if it keeps happening.`)
+      setChosen(null)
     }
   }
 
   return (
-    <div className="space-y-8">
-      <OnboardingProgress currentStep={3} />
-
-      <div className="text-center">
-        <h2 className="text-3xl font-display font-bold text-white">Choose your plan</h2>
-        <p className="text-gray-400 mt-2">
-          All plans include a 7-day free trial. Cancel anytime.
+    <div className="w-full max-w-5xl">
+      <div className="mx-auto max-w-md">
+        <OnboardingProgress currentStep={3} />
+      </div>
+      <div className="mt-8 text-center">
+        <h1 className="serif text-4xl font-medium tracking-[-0.01em]">Choose a plan</h1>
+        <p className="mx-auto mt-2 max-w-lg text-[15px] leading-relaxed text-muted">
+          Every plan is free for 7 days and you can cancel any time before you’re charged. Plans differ only in how many articles and assistant messages you get each month.
         </p>
       </div>
 
-      {/* Billing toggle */}
-      <div className="flex items-center justify-center gap-3">
-        <span className={`text-sm ${!isAnnual ? 'text-white font-medium' : 'text-gray-500'}`}>
+      <div role="radiogroup" aria-label="Billing" className="mt-8 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" role="radio" aria-checked={!isAnnual} onClick={() => setIsAnnual(false)} className="chip">
           Monthly
-        </span>
-        <button
-          onClick={() => setIsAnnual(!isAnnual)}
-          className={`relative w-12 h-6 rounded-full transition-colors ${
-            isAnnual ? 'bg-brand-500' : 'bg-gray-700'
-          }`}
-        >
-          <span
-            className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform ${
-              isAnnual ? 'translate-x-6' : 'translate-x-0'
-            }`}
-          />
         </button>
-        <span className={`text-sm ${isAnnual ? 'text-white font-medium' : 'text-gray-500'}`}>
-          Annual
-        </span>
-        {isAnnual && (
-          <span className="text-xs bg-brand-950 text-brand-400 px-2.5 py-0.5 rounded-full font-medium">
-            Save up to {maxAnnualSavingPercent(currency)}%
-          </span>
-        )}
+        <button type="button" role="radio" aria-checked={isAnnual} onClick={() => setIsAnnual(true)} className="chip">
+          Annually, save up to {maxAnnualSavingPercent(currency)}%
+        </button>
       </div>
 
       {error && (
-        <p className="text-sm text-red-400 text-center">{error}</p>
+        <p role="alert" className="mt-6 text-center text-sm text-bad">
+          {error}
+        </p>
       )}
 
-      {/* Pricing cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {PLANS.map((p) => (
-          <PricingCard
-            key={p.plan}
-            plan={p.plan}
-            name={p.name}
-            subtitle={p.subtitle}
-            currency={currency}
-            isAnnual={isAnnual}
-            features={p.features}
-            recommended={p.recommended}
-            onSelect={handleSelectPlan}
-            loading={loading}
-          />
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
+        {PLAN_ORDER.map((plan) => (
+          <PricingCard key={plan} plan={plan} currency={currency} isAnnual={isAnnual} onSelect={handleSelectPlan} loading={chosen !== null} chosen={chosen === plan} />
         ))}
       </div>
+
+      <p className="mx-auto mt-6 max-w-xl text-pretty text-center text-sm text-muted">{EVERY_PLAN}</p>
     </div>
   )
 }

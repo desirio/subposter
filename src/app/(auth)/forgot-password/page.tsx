@@ -32,12 +32,12 @@ export default function ForgotPasswordPage() {
 
   if (sent) {
     return (
-      <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 text-center">
-        <h2 className="text-lg font-semibold text-white mb-3">Check your email</h2>
-        <p className="text-sm text-gray-400 mb-4">
-          If an account exists for {email}, you&apos;ll receive a password reset link.
+      <div>
+        <h1 className="serif text-4xl font-medium tracking-[-0.01em]">Check your email</h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">
+          If there’s an account for {email}, we’ve sent it a link to choose a new password. The link works once.
         </p>
-        <Link href="/login" className="text-sm text-brand-400 hover:text-brand-300">
+        <Link href="/login" className="btn btn-secondary mt-6">
           Back to sign in
         </Link>
       </div>
@@ -45,46 +45,27 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-      <h2 className="text-lg font-semibold text-white mb-2">Reset your password</h2>
-      <p className="text-sm text-gray-400 mb-6">
-        Enter your email and we&apos;ll send you a reset link.
-      </p>
+    <div>
+      <h1 className="serif text-4xl font-medium tracking-[-0.01em]">Reset your password</h1>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted">Enter your email and we’ll send you a link to choose a new one.</p>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
-            Email
-          </label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-            placeholder="you@example.com"
-          />
+          <label htmlFor="email" className="field-label">Email</label>
+          <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="field" />
         </div>
-
-        {error && (
-          <p className="text-sm text-red-400">{error}</p>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full py-2 px-4 bg-brand-500 hover:bg-brand-400 disabled:bg-brand-800 disabled:cursor-not-allowed text-white font-medium rounded-lg transition-colors"
-        >
-          {loading ? 'Sending...' : 'Send reset link'}
+        {error && <p role="alert" className="text-sm text-bad">{error}</p>}
+        <button type="submit" disabled={loading} className="btn btn-primary w-full">
+          {loading ? 'Sending…' : 'Send reset link'}
         </button>
       </form>
 
-      <div className="mt-4 text-center text-sm">
-        <Link href="/login" className="text-brand-400 hover:text-brand-300">
-          Back to sign in
+      <p className="mt-6 text-[15px] text-muted">
+        Remembered it?{' '}
+        <Link href="/login" className="text-ink underline underline-offset-4">
+          Sign in
         </Link>
-      </div>
+      </p>
     </div>
   )
 }

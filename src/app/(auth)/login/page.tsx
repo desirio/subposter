@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import { Notice } from '@/components/ui'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -21,13 +22,10 @@ export default function LoginPage() {
     setLoading(true)
 
     const supabase = createClient()
-    const { error: authError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    })
+    const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
 
     if (authError) {
-      setError(authError.message)
+      setError(authError.message === 'Invalid login credentials' ? 'That email and password don’t match an account.' : authError.message)
       setLoading(false)
       return
     }
@@ -37,74 +35,43 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-      <h2 className="text-lg font-semibold text-white mb-6">Sign in to your account</h2>
+    <div>
+      <h1 className="serif text-4xl font-medium tracking-[-0.01em]">Sign in</h1>
+      <p className="mt-2 text-[15px] text-muted">
+        New to SubPoster?{' '}
+        <Link href="/register" className="text-ink underline underline-offset-4">
+          Create an account
+        </Link>
+      </p>
 
-      {searchParams.get('error') && (
-        <div className="mb-4 p-3 bg-red-900/30 border border-red-800 rounded-lg text-sm text-red-300">
-          Authentication failed. Please try again.
-        </div>
-      )}
-
-      {searchParams.get('registered') && (
-        <div className="mb-4 p-3 bg-green-900/30 border border-green-800 rounded-lg text-sm text-green-300">
-          Account created. Check your email for confirmation, then sign in.
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
-            Email
-          </label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-            placeholder="you@example.com"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1">
-            Password
-          </label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            minLength={6}
-            className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-            placeholder="••••••••"
-          />
-        </div>
-
-        {error && (
-          <p className="text-sm text-red-400">{error}</p>
+      <div className="mt-6 space-y-3">
+        {searchParams.get('error') && <Notice tone="bad">Sign-in didn’t complete. Try again.</Notice>}
+        {searchParams.get('registered') && (
+          <Notice tone="good">Account created. Open the confirmation link we emailed you, then sign in here.</Notice>
         )}
+      </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full py-2 px-4 bg-brand-500 hover:bg-brand-400 disabled:bg-brand-800 disabled:cursor-not-allowed text-white font-medium rounded-lg transition-colors"
-        >
-          {loading ? 'Signing in...' : 'Sign in'}
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+        <div>
+          <label htmlFor="email" className="field-label">Email</label>
+          <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="field" />
+        </div>
+        <div>
+          <div className="mb-1.5 flex items-baseline justify-between">
+            <label htmlFor="password" className="text-sm font-medium">Password</label>
+            <Link href="/forgot-password" className="text-sm text-muted hover:text-ink">
+              Forgot password?
+            </Link>
+          </div>
+          <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} className="field" />
+        </div>
+
+        {error && <p role="alert" className="text-sm text-bad">{error}</p>}
+
+        <button type="submit" disabled={loading} className="btn btn-primary w-full">
+          {loading ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
-
-      <div className="mt-4 flex items-center justify-between text-sm">
-        <Link href="/forgot-password" className="text-brand-400 hover:text-brand-300">
-          Forgot password?
-        </Link>
-        <Link href="/register" className="text-brand-400 hover:text-brand-300">
-          Create account
-        </Link>
-      </div>
     </div>
   )
 }
