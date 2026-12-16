@@ -1,27 +1,22 @@
 'use client'
 
-export default function Error({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string }
-  reset: () => void
-}) {
+import Link from 'next/link'
+
+export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center px-4">
-      <div className="text-center max-w-md">
-        <p className="text-5xl font-display font-bold text-red-500">Error</p>
-        <h1 className="mt-4 text-xl font-display font-semibold text-white">Something went wrong</h1>
-        <p className="mt-2 text-sm text-gray-400">
-          {error.message || 'An unexpected error occurred. Please try again.'}
-        </p>
-        <button
-          onClick={reset}
-          className="inline-block mt-6 px-5 py-2.5 bg-brand-500 hover:bg-brand-400 text-white text-sm font-semibold rounded-xl transition-colors"
-        >
-          Try again
-        </button>
+    <main className="flex min-h-[100dvh] items-center justify-center px-4">
+      <div className="max-w-md text-center">
+        <h1 className="serif text-4xl font-medium">This page didn’t load</h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">Something went wrong on our side. Try again, and if it keeps happening, go back to the start.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <button type="button" onClick={reset} className="btn btn-primary">
+            Try again
+          </button>
+          <Link href="/" className="btn btn-secondary">
+            Go to the start
+          </Link>
+        </div>
       </div>
-    </div>
+    </main>
   )
 }

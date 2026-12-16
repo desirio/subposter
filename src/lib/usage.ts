@@ -1,27 +1,7 @@
 import type { PricingPlan, UsageLimits } from './types'
+import { PLAN_LIMITS } from './plans'
 import { getUserProfile } from './supabase/user-profile'
 import { createClient } from './supabase/server'
-
-const PLAN_LIMITS: Record<PricingPlan, UsageLimits> = {
-  starter: {
-    articlesPerMonth: 15,
-    chatMessagesPerMonth: 50,
-    socialAccounts: 3,
-    users: 1,
-  },
-  plus: {
-    articlesPerMonth: 50,
-    chatMessagesPerMonth: 200,
-    socialAccounts: 10,
-    users: 3,
-  },
-  pro: {
-    articlesPerMonth: 200,
-    chatMessagesPerMonth: -1, // unlimited (soft cap)
-    socialAccounts: -1, // unlimited
-    users: -1, // unlimited
-  },
-}
 
 export function getUsageLimits(plan: PricingPlan): UsageLimits {
   return PLAN_LIMITS[plan]
@@ -41,9 +21,11 @@ export async function checkArticleLimit(userId: string): Promise<UsageCheckResul
   }
 
   const limits = getUsageLimits(profile.selected_plan)
+  // `?? 0`: a missing counter (usage migration not applied) must not lock everyone out.
+  const used = profile.articles_used ?? 0
   return {
-    allowed: profile.articles_used < limits.articlesPerMonth,
-    used: profile.articles_used,
+    allowed: used < limits.articlesPerMonth,
+    used,
     limit: limits.articlesPerMonth,
     plan: profile.selected_plan,
   }
@@ -56,19 +38,20 @@ export async function checkChatLimit(userId: string): Promise<UsageCheckResult> 
   }
 
   const limits = getUsageLimits(profile.selected_plan)
+  const used = profile.chat_messages_used ?? 0
   // -1 means unlimited
   if (limits.chatMessagesPerMonth === -1) {
     return {
       allowed: true,
-      used: profile.chat_messages_used,
+      used,
       limit: -1,
       plan: profile.selected_plan,
     }
   }
 
   return {
-    allowed: profile.chat_messages_used < limits.chatMessagesPerMonth,
-    used: profile.chat_messages_used,
+    allowed: used < limits.chatMessagesPerMonth,
+    used,
     limit: limits.chatMessagesPerMonth,
     plan: profile.selected_plan,
   }

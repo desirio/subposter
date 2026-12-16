@@ -128,13 +128,26 @@ export async function handleAgentMessage(
   const history = conversationMessages.slice(0, -1);
   const messages = [...history, { role: 'user' as const, content: request.message }];
 
-  // Call Claude Sonnet
+  // Claude Sonnet 5.5 thinks adaptively by default and thinking counts toward max_tokens,
+  // so leave room for it. Low effort keeps chat replies quick.
   const response = await client.messages.create({
-    model: 'claude-sonnet-4-0',
-    max_tokens: 4096,
+    model: 'claude-sonnet-5-5',
+    max_tokens: 16000,
+    output_config: { effort: 'low' },
     system: systemPrompt,
     messages,
   });
+
+  if (response.stop_reason === 'refusal') {
+    const declined: AgentMessage = {
+      id: uuid(),
+      role: 'assistant',
+      text: 'I can’t help with that request. Try rephrasing it, or ask about something else in your article.',
+      timestamp: Date.now(),
+    };
+    await addMessage(sessionId, userId, declined);
+    return { message: declined, sessionId };
+  }
 
   const responseText = response.content
     .filter((b) => b.type === 'text')

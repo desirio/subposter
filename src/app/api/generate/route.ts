@@ -15,8 +15,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error: 'limit_reached',
-        message: `You've used all ${usageCheck.limit} article repurposes this month. Upgrade your plan for more.`,
-        upgrade_url: '/settings/billing',
+        message: `You’ve used all ${usageCheck.limit} articles in your plan this month. Change your plan in Settings to write more.`,
+        upgrade_url: '/settings#plan',
         used: usageCheck.used,
         limit: usageCheck.limit,
       },

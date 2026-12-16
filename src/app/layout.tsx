@@ -1,33 +1,27 @@
-import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
-import { AuthProvider } from "@/components/AuthProvider";
-import { createClient } from "@/lib/supabase/server";
+import type { Metadata } from 'next';
+import { Newsreader, Schibsted_Grotesk } from 'next/font/google';
+import './globals.css';
+import { AuthProvider } from '@/components/AuthProvider';
+import { createClient } from '@/lib/supabase/server';
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display" });
+const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-serif' });
+const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: "SubPoster — Substack Content Repurposer",
-  description: "Repurpose Substack posts into tweets and threads using AI",
+  title: 'SubPoster',
+  description: 'Turn each new article on your Substack, Medium or RSS feed into posts for X, Threads and LinkedIn.',
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
   return (
-    <html lang="en" className="dark bg-gray-950">
-      <body className={`${inter.variable} ${jakarta.variable} font-sans bg-gray-950 text-gray-100 min-h-screen`}>
-        <AuthProvider initialUser={user}>
-          {children}
-        </AuthProvider>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+      <body className="min-h-screen bg-bg font-sans text-ink">
+        <AuthProvider initialUser={user}>{children}</AuthProvider>
       </body>
     </html>
   );

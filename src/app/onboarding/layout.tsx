@@ -1,32 +1,18 @@
 import type { Metadata } from 'next'
+import { Logo } from '@/components/ui'
 
 export const metadata: Metadata = {
-  title: 'SubPoster — Get Started',
-  description: 'Set up your SubPoster account',
+  title: 'Get started · SubPoster',
 }
 
-export default function OnboardingLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function OnboardingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-gray-950 flex flex-col">
-      <header className="border-b border-gray-800/50 py-4">
-        <div className="max-w-3xl mx-auto px-4 flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-brand-500 flex items-center justify-center">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 12h16M4 12l4-4M4 12l4 4M14 4l6 8-6 8" />
-            </svg>
-          </div>
-          <h1 className="text-lg font-display font-bold text-white tracking-tight">SubPoster</h1>
-        </div>
+    <div className="relative isolate flex min-h-[100dvh] flex-col overflow-hidden">
+      <div aria-hidden="true" className="landing-hero-glow" />
+      <header className="mx-auto flex h-16 w-full max-w-6xl items-center px-4 sm:px-6">
+        <Logo href="/onboarding/profile" />
       </header>
-      <main className="flex-1 flex items-start justify-center px-4 py-12">
-        <div className="w-full max-w-3xl">
-          {children}
-        </div>
-      </main>
+      <main className="flex flex-1 justify-center px-4 pb-16 pt-8 sm:pt-14">{children}</main>
     </div>
   )
 }

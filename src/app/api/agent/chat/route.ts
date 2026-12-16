@@ -4,7 +4,8 @@ import { AgentChatRequest } from '@/lib/types';
 import { getAuthenticatedUser, unauthorizedResponse } from '@/lib/auth-helpers';
 import { checkChatLimit, incrementChatUsage } from '@/lib/usage';
 
-export const maxDuration = 10;
+// The agent model thinks before replying; 60s is the Vercel Hobby maximum.
+export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
   const user = await getAuthenticatedUser();
@@ -15,8 +16,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error: 'limit_reached',
-        message: `You've used all ${usageCheck.limit} chat messages this month. Upgrade your plan for more.`,
-        upgrade_url: '/settings/billing',
+        message: `You’ve used all ${usageCheck.limit} assistant messages in your plan this month. Change your plan in Settings to send more.`,
+        upgrade_url: '/settings#plan',
         used: usageCheck.used,
         limit: usageCheck.limit,
       },
