@@ -4,7 +4,15 @@ import './globals.css';
 import { AuthProvider } from '@/components/AuthProvider';
 import { createClient } from '@/lib/supabase/server';
 
-const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-serif' });
+// Next 14 has no fallback metrics for Newsreader, so name the fallback ourselves instead of
+// letting it warn "Failed to find font override values" on every build.
+const serif = Newsreader({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  adjustFontFallback: false,
+  fallback: ['Georgia', 'serif'],
+});
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
