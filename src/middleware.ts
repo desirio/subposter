@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { authLimiter, apiLimiter, AUTH_WINDOW, API_WINDOW } from '@/lib/rate-limit'
 
-const PUBLIC_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password', '/auth/callback', '/api/cron/', '/api/health', '/api/webhooks/stripe']
+const PUBLIC_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password', '/auth/callback', '/api/cron/', '/api/health', '/api/webhooks/stripe', '/api/og']
 const ONBOARDING_ROUTES = ['/onboarding/profile', '/onboarding/plan', '/onboarding/connect']
 
 const ONBOARDING_STEP_ROUTES: Record<number, string> = {
@@ -165,6 +165,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|site\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

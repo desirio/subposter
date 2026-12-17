@@ -4,7 +4,7 @@ import { GenerateRequest } from '@/lib/types';
 import { getAuthenticatedUser, unauthorizedResponse } from '@/lib/auth-helpers';
 import { checkArticleLimit, incrementArticleUsage } from '@/lib/usage';
 
-export const maxDuration = 10;
+export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
   const user = await getAuthenticatedUser();
