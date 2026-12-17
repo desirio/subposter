@@ -6,9 +6,8 @@ import AppShell from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
 import { Notice, PageTitle, PlatformIcon } from '@/components/ui';
 import { PLATFORMS, PLATFORM_INFO, toConnections, type Connections, type Platform } from '@/lib/platforms';
+import { PLAN_NAMES } from '@/lib/plans';
 import type { BillingInterval, PricingPlan } from '@/lib/types';
-
-const PLAN_NAMES: Record<PricingPlan, string> = { starter: 'Starter', plus: 'Plus', pro: 'Pro' };
 
 type Meter = { used: number; limit: number };
 
