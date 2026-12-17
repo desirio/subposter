@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Newsreader, Schibsted_Grotesk } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import { AuthProvider } from '@/components/AuthProvider';
 import { createClient } from '@/lib/supabase/server';
@@ -49,6 +51,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="min-h-screen bg-bg font-sans text-ink">
         <AuthProvider initialUser={user}>{children}</AuthProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
