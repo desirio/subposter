@@ -215,6 +215,8 @@ export default function LandingPage({ currency }: { currency: Currency }) {
             <a href="#pricing" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Pricing</a>
             <Link href="/login" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Sign in</Link>
             <Link href="/register" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Create account</Link>
+            <Link href="/terms" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Terms</Link>
+            <Link href="/privacy" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Privacy</Link>
           </div>
         </div>
       </footer>

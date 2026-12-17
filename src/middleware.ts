@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { authLimiter, apiLimiter, AUTH_WINDOW, API_WINDOW } from '@/lib/rate-limit'
 
-const PUBLIC_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password', '/auth/callback', '/api/cron/', '/api/health', '/api/webhooks/stripe', '/api/og']
+const PUBLIC_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password', '/auth/callback', '/api/cron/', '/api/health', '/api/webhooks/stripe', '/api/og', '/terms', '/privacy']
 const ONBOARDING_ROUTES = ['/onboarding/profile', '/onboarding/plan', '/onboarding/connect']
 
 const ONBOARDING_STEP_ROUTES: Record<number, string> = {
