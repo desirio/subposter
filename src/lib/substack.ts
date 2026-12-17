@@ -67,7 +67,7 @@ async function fetchWithReadability(url: string): Promise<SubstackPost> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   const res = await fetch(cleanUrl, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SubPoster/1.0)' },
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Desirio/1.0)' },
     signal: controller.signal,
   });
   clearTimeout(timeoutId);

@@ -2,7 +2,12 @@ import { ImageResponse } from '@vercel/og';
 
 export const runtime = 'edge';
 
-export async function GET() {
+export async function GET(request: Request) {
+  const { origin } = new URL(request.url);
+  const logoRes = await fetch(`${origin}/logo-mark.png`);
+  const logoData = Buffer.from(await logoRes.arrayBuffer()).toString('base64');
+  const logoSrc = `data:image/png;base64,${logoData}`;
+
   return new ImageResponse(
     (
       <div
@@ -19,11 +24,8 @@ export async function GET() {
       >
         {/* Logo + wordmark */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '40px' }}>
-          <svg width="52" height="52" viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="8" fill="#F97316" />
-            <path d="M8 22V10l8 6 8-6v12" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span style={{ fontSize: 42, fontWeight: 700, color: '#eeeae2' }}>SubPoster</span>
+          <img src={logoSrc} width="52" height="52" />
+          <span style={{ fontSize: 42, fontWeight: 700, color: '#eeeae2' }}>Desirio</span>
         </div>
 
         {/* Tagline */}

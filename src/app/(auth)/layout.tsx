@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Logo } from '@/components/ui'
 
 export const metadata: Metadata = {
-  title: 'SubPoster',
+  title: 'Desirio',
 }
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {

@@ -1,14 +1,12 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Platform } from '@/lib/platforms';
 
 export function Logo({ size = 28, withName = true, href = '/' }: { size?: number; withName?: boolean; href?: string }) {
   return (
     <Link href={href} className="flex min-h-11 shrink-0 items-center gap-2.5">
-      <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0">
-        <rect width="32" height="32" rx="8" fill="#F97316" />
-        <path d="M8 22V10l8 6 8-6v12" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {withName ? <span className="text-[17px] font-bold tracking-tight">SubPoster</span> : <span className="sr-only">SubPoster</span>}
+      <Image src="/logo-mark.png" alt="" width={size} height={size} className="shrink-0" aria-hidden="true" />
+      {withName ? <span className="text-[17px] font-bold tracking-tight">Desirio</span> : <span className="sr-only">Desirio</span>}
     </Link>
   );
 }

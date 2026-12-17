@@ -18,16 +18,16 @@ const serif = Newsreader({
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'SubPoster',
+  title: 'Desirio',
   description: 'Turn each new article on your Substack, Medium or RSS feed into posts for X, Threads and LinkedIn.',
   openGraph: {
-    title: 'SubPoster',
+    title: 'Desirio',
     description: 'Turn each new article on your Substack, Medium or RSS feed into posts for X, Threads and LinkedIn.',
     images: [{ url: '/api/og', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SubPoster',
+    title: 'Desirio',
     description: 'Turn each new article on your Substack, Medium or RSS feed into posts for X, Threads and LinkedIn.',
     images: ['/api/og'],
   },

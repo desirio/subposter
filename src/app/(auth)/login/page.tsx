@@ -38,7 +38,7 @@ export default function LoginPage() {
     <div>
       <h1 className="serif text-4xl font-medium tracking-[-0.01em]">Sign in</h1>
       <p className="mt-2 text-[15px] text-muted">
-        New to SubPoster?{' '}
+        New to Desirio?{' '}
         <Link href="/register" className="text-ink underline underline-offset-4">
           Create an account
         </Link>

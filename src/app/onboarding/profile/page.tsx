@@ -53,7 +53,7 @@ export default function OnboardingProfilePage() {
       <OnboardingProgress currentStep={2} />
       <h1 className="serif mt-8 text-4xl font-medium tracking-[-0.01em]">Where do you publish?</h1>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">
-        SubPoster lists your latest articles from this address. You can change it later in Settings.
+        Desirio lists your latest articles from this address. You can change it later in Settings.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
