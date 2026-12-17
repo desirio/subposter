@@ -4,7 +4,7 @@ import { getUserProfile } from './supabase/user-profile'
 import { createClient } from './supabase/server'
 
 export function getUsageLimits(plan: PricingPlan): UsageLimits {
-  return PLAN_LIMITS[plan]
+  return PLAN_LIMITS[plan] ?? PLAN_LIMITS.starter
 }
 
 export interface UsageCheckResult {
