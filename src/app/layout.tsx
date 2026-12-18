@@ -17,18 +17,26 @@ const serif = Newsreader({
 });
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans' });
 
+const SITE_URL = 'https://www.desirio.co.uk';
+const DESCRIPTION = 'Desirio reads your Substack, Medium or RSS feed and generates drafts for X, Threads and LinkedIn. Edit them, then publish or schedule.';
+
 export const metadata: Metadata = {
-  title: 'Desirio',
-  description: 'Turn each new article on your Substack, Medium or RSS feed into posts for X, Threads and LinkedIn.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'Desirio — You write the articles. We get them read.', template: '%s — Desirio' },
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Desirio',
-    description: 'Turn each new article on your Substack, Medium or RSS feed into posts for X, Threads and LinkedIn.',
-    images: [{ url: '/api/og', width: 1200, height: 630 }],
+    type: 'website',
+    siteName: 'Desirio',
+    title: 'Desirio — You write the articles. We get them read.',
+    description: DESCRIPTION,
+    url: SITE_URL,
+    images: [{ url: '/api/og', width: 1200, height: 630, alt: 'Desirio — social media drafts from your articles' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Desirio',
-    description: 'Turn each new article on your Substack, Medium or RSS feed into posts for X, Threads and LinkedIn.',
+    title: 'Desirio — You write the articles. We get them read.',
+    description: DESCRIPTION,
     images: ['/api/og'],
   },
 };

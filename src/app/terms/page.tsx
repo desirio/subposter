@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — Desirio',
+  title: 'Terms of Service',
+  description: 'Terms of Service for Desirio, the social media drafting tool for writers.',
+  alternates: { canonical: '/terms' },
 }
 
 export default function Terms() {

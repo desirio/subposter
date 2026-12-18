@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Desirio',
+  title: 'Privacy Policy',
+  description: 'How Desirio collects, uses and protects your data. Functional cookies only, no tracking.',
+  alternates: { canonical: '/privacy' },
 }
 
 export default function Privacy() {

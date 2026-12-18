@@ -1,0 +1,25 @@
+# Search engines
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /onboarding/
+Disallow: /settings/
+Disallow: /posts/
+
+# Allow AI search bots (citation and live-fetch)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+Allow: /
+
+# Block training-only crawlers
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://www.desirio.co.uk/sitemap.xml

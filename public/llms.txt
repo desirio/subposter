@@ -1,0 +1,32 @@
+# Desirio
+
+> Desirio is a social media drafting tool for writers and newsletter creators. It reads articles from your Substack, Medium or RSS feed and uses AI to generate platform-specific drafts for X, Threads and LinkedIn. Nothing is published until you approve it.
+
+## What Desirio does
+
+- Reads your Substack, Medium or RSS feed and lists your latest articles.
+- Generates AI-powered social media drafts (single posts and threads) tailored to each platform's format and character limits.
+- Supports four tones: casual, professional, witty and inspirational.
+- Lets you edit every draft before publishing or scheduling.
+- Connects to X (Twitter), Threads and LinkedIn via official OAuth APIs.
+- Includes an AI assistant to help plan launch campaigns and match drafts to your writing voice.
+
+## Pricing
+
+- Starter: £12.50/month (15 articles, 50 assistant messages)
+- Plus: £28/month (50 articles, 200 assistant messages)
+- Pro: £80/month (200 articles, unlimited assistant messages)
+- All plans include a 7-day free trial.
+- Annual billing saves up to 22%.
+- Every plan posts to X, Threads and LinkedIn and connects one account per platform.
+
+## Pages
+
+- Homepage: https://www.desirio.co.uk/
+- Pricing: https://www.desirio.co.uk/#pricing
+- Terms of Service: https://www.desirio.co.uk/terms
+- Privacy Policy: https://www.desirio.co.uk/privacy
+
+## Company
+
+Desirio is operated by Desirio, based in the United Kingdom. The service is governed by the laws of England and Wales.
