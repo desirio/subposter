@@ -60,6 +60,9 @@ export default function LandingPage({ currency }: { currency: Currency }) {
             <span className="text-[17px] font-bold tracking-tight">Desirio</span>
           </Link>
           <div className="flex items-center gap-1 whitespace-nowrap text-[15px] sm:gap-3">
+            <Link href="/blog" className="hidden min-h-11 items-center px-2 text-[var(--muted)] hover:text-[var(--ink)] sm:inline-flex">
+              Blog
+            </Link>
             <a href="#pricing" className="hidden min-h-11 items-center px-2 text-[var(--muted)] hover:text-[var(--ink)] sm:inline-flex">
               Pricing
             </a>
@@ -208,6 +211,7 @@ export default function LandingPage({ currency }: { currency: Currency }) {
             <span>&copy; {new Date().getFullYear()} Desirio</span>
           </div>
           <div className="-mx-2 flex flex-wrap">
+            <Link href="/blog" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Blog</Link>
             <a href="#pricing" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Pricing</a>
             <Link href="/login" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Sign in</Link>
             <Link href="/register" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Create account</Link>
