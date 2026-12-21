@@ -33,7 +33,7 @@ function AddFeed({ onSubmit, error }: { onSubmit: (url: string) => void; error: 
     >
       <h2 className="serif text-2xl font-medium">Add your feed</h2>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">
-        Paste the address of your Substack, Medium or blog. Your latest articles will be listed here each time you open SubPoster.
+        Paste the address of your Substack, Medium or blog. Your latest articles will be listed here each time you open Desirio.
       </p>
       <label htmlFor="feed-url" className="field-label mt-5">
         Feed or publication address

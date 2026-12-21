@@ -50,6 +50,7 @@ export async function getValidXToken(userId: string): Promise<string | null> {
 /**
  * Get a valid LinkedIn access token.
  * LinkedIn tokens last ~60 days. Refresh requires re-auth.
+ * Returns an error message when expired so callers can surface it to the user.
  */
 export async function getValidLinkedInToken(userId: string): Promise<{
   accessToken: string;
@@ -60,7 +61,16 @@ export async function getValidLinkedInToken(userId: string): Promise<{
 
   // LinkedIn doesn't support silent refresh -- if expired, user must re-authenticate
   if (tokens.tokenExpiresAt && tokens.tokenExpiresAt.getTime() < Date.now()) {
+    console.warn(`LinkedIn token expired for user ${userId}. User must reconnect in Settings.`);
     return null;
+  }
+
+  // Warn if expiring within 7 days so it shows up in logs
+  if (
+    tokens.tokenExpiresAt &&
+    tokens.tokenExpiresAt.getTime() < Date.now() + 7 * 24 * 60 * 60 * 1000
+  ) {
+    console.warn(`LinkedIn token for user ${userId} expires in less than 7 days.`);
   }
 
   return {

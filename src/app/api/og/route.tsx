@@ -23,7 +23,7 @@ export async function GET() {
             <rect width="32" height="32" rx="8" fill="#F97316" />
             <path d="M8 22V10l8 6 8-6v12" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span style={{ fontSize: 42, fontWeight: 700, color: '#eeeae2' }}>SubPoster</span>
+          <span style={{ fontSize: 42, fontWeight: 700, color: '#eeeae2' }}>Desirio</span>
         </div>
 
         {/* Tagline */}
@@ -37,7 +37,7 @@ export async function GET() {
             maxWidth: '900px',
           }}
         >
-          You write. We distribute.
+          You write the articles. We get them read.
         </div>
 
         {/* Subtitle */}

@@ -28,6 +28,15 @@ export async function GET(request: NextRequest) {
     let published = 0
     let failed = 0
 
+    // Mark all due posts as 'publishing' to prevent duplicate processing
+    // if another cron run overlaps
+    if (posts.length > 0) {
+      await supabase
+        .from('scheduled_posts')
+        .update({ status: 'publishing', updated_at: new Date().toISOString() })
+        .in('id', posts.map((p) => p.id))
+    }
+
     for (const post of posts) {
       try {
         const tweets = post.content.tweets

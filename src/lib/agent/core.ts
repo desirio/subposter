@@ -17,7 +17,7 @@ function buildSystemPrompt(
   skillBody: string,
   context?: { selectedPost?: SubstackPost }
 ): string {
-  let prompt = `You are SubPoster's AI assistant. You help users create engaging social media content from their articles and newsletters.
+  let prompt = `You are Desirio's AI assistant. You help users create engaging social media content from their articles and newsletters.
 
 You are conversational, concise, and strategic. You're a content strategist, not a lecturer.
 

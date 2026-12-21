@@ -163,7 +163,7 @@ export default function PostsPage() {
   return (
     <AppShell>
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <PageTitle title="Posts" description="Your saved drafts, scheduled posts and everything SubPoster has published for you." />
+        <PageTitle title="Posts" description="Your saved drafts, scheduled posts and everything Desirio has published for you." />
 
         <div role="tablist" aria-label="Show" className="mt-8 flex flex-wrap gap-2">
           {FILTERS.map((f) => (
