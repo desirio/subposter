@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — SubPoster',
+  title: 'Privacy Policy — Desirio',
 }
 
 export default function Privacy() {
@@ -15,7 +15,7 @@ export default function Privacy() {
       <div className="legal mt-10 space-y-8 text-[15px] leading-relaxed text-muted">
         <section>
           <p>
-            This policy explains what data SubPoster collects, why, and who it is shared with. SubPoster is operated by Desirio (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), the data controller. By using SubPoster you agree to the practices described here and in our <Link href="/terms" className="underline hover:text-ink">Terms of Service</Link>.
+            This policy explains what data Desirio collects, why, and who it is shared with. Desirio is operated by Desirio (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), the data controller. By using Desirio you agree to the practices described here and in our <Link href="/terms" className="underline hover:text-ink">Terms of Service</Link>.
           </p>
         </section>
 
@@ -80,7 +80,7 @@ export default function Privacy() {
 
         <section>
           <h2>4. Cookies</h2>
-          <p>SubPoster uses a small number of functional cookies:</p>
+          <p>Desirio uses a small number of functional cookies:</p>
           <ul>
             <li><strong>Authentication cookies</strong> &mdash; managed by Supabase to keep you signed in.</li>
             <li><strong>OAuth state cookies</strong> &mdash; short-lived (10 minutes), used to protect against cross-site request forgery during social account connections.</li>
@@ -142,7 +142,7 @@ export default function Privacy() {
 
         <section>
           <h2>10. Children</h2>
-          <p>SubPoster is not intended for anyone under 18. We do not knowingly collect data from children. If you believe a child has created an account, contact us and we will delete it.</p>
+          <p>Desirio is not intended for anyone under 18. We do not knowingly collect data from children. If you believe a child has created an account, contact us and we will delete it.</p>
         </section>
 
         <section>

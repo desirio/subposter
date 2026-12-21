@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Logo } from '@/components/ui'
 
 export const metadata: Metadata = {
-  title: 'Get started · SubPoster',
+  title: 'Get started · Desirio',
 }
 
 export default function OnboardingLayout({ children }: { children: React.ReactNode }) {

@@ -212,17 +212,17 @@ export default function SettingsView({
         {notice && (
           <div className="mt-6">
             <Notice tone={notice === 'connected' ? 'good' : 'bad'} onDismiss={() => setNotice(null)}>
-              {notice === 'connected' ? `${connectedName} is connected.` : 'The account wasn’t connected. Try again, and allow SubPoster to post when asked.'}
+              {notice === 'connected' ? `${connectedName} is connected.` : 'The account wasn’t connected. Try again, and allow Desirio to post when asked.'}
             </Notice>
           </div>
         )}
 
         <div className="mt-8">
-          <Section id="profile" title="Profile" description="Your name and the feed SubPoster reads your articles from.">
+          <Section id="profile" title="Profile" description="Your name and the feed Desirio reads your articles from.">
             <ProfileForm displayName={displayName} feedUrl={feedUrl} />
           </Section>
 
-          <Section id="accounts" title="Social accounts" description="SubPoster only posts when you publish or schedule a draft.">
+          <Section id="accounts" title="Social accounts" description="Desirio only posts when you publish or schedule a draft.">
             <Accounts />
           </Section>
 

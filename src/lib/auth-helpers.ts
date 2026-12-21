@@ -34,7 +34,7 @@ export function unauthorizedResponse() {
 
 export function notConnectedResponse(platform: string) {
   return NextResponse.json(
-    { success: false, error: `${platform} not connected. Go to Settings to connect.` },
+    { success: false, error: `${platform} is not connected or its access has expired. Go to Settings to reconnect.` },
     { status: 403 }
   )
 }

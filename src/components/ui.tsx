@@ -8,7 +8,7 @@ export function Logo({ size = 28, withName = true, href = '/' }: { size?: number
         <rect width="32" height="32" rx="8" fill="#F97316" />
         <path d="M8 22V10l8 6 8-6v12" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      {withName ? <span className="text-[17px] font-bold tracking-tight">SubPoster</span> : <span className="sr-only">SubPoster</span>}
+      {withName ? <span className="text-[17px] font-bold tracking-tight">Desirio</span> : <span className="sr-only">Desirio</span>}
     </Link>
   );
 }

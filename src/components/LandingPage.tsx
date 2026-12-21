@@ -17,7 +17,7 @@ function Logo({ size = 28 }: { size?: number }) {
 const FEATURES = [
   {
     title: 'Reads your feed',
-    body: 'Add your Substack, Medium or RSS feed once. Your latest articles are listed every time you open SubPoster.',
+    body: 'Add your Substack, Medium or RSS feed once. Your latest articles are listed every time you open Desirio.',
   },
   {
     title: 'Writes for each platform',
@@ -39,7 +39,7 @@ const FEATURES = [
 
 const STEPS = [
   { title: 'Add your feed', body: 'Paste the link to your Substack, Medium or any RSS feed.' },
-  { title: 'Connect your accounts', body: 'Sign in to X, Threads and LinkedIn so SubPoster can post for you.' },
+  { title: 'Connect your accounts', body: 'Sign in to X, Threads and LinkedIn so Desirio can post for you.' },
   { title: 'Pick an article', body: 'Choose a tone, edit the drafts, then publish or schedule them.' },
 ];
 
@@ -61,7 +61,7 @@ export default function LandingPage({ currency }: { currency: Currency }) {
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2.5">
             <Logo />
-            <span className="text-[17px] font-bold tracking-tight">SubPoster</span>
+            <span className="text-[17px] font-bold tracking-tight">Desirio</span>
           </Link>
           <div className="flex items-center gap-1 whitespace-nowrap text-[15px] sm:gap-3">
             <Link href="/blog" className="hidden min-h-11 items-center px-2 text-[var(--muted)] hover:text-[var(--ink)] sm:inline-flex">
@@ -98,7 +98,7 @@ export default function LandingPage({ currency }: { currency: Currency }) {
               className="landing-rise mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-[var(--muted)] sm:text-xl"
               style={{ '--d': '0.5s' } as React.CSSProperties}
             >
-              SubPoster turns each new post on your Substack, Medium or RSS feed into drafts for X, Threads and
+              Desirio turns each new post on your Substack, Medium or RSS feed into drafts for X, Threads and
               LinkedIn. You edit them, then publish or schedule.
             </p>
             <div
@@ -212,7 +212,7 @@ export default function LandingPage({ currency }: { currency: Currency }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-2">
             <Logo size={20} />
-            <span>&copy; {new Date().getFullYear()} SubPoster</span>
+            <span>&copy; {new Date().getFullYear()} Desirio</span>
           </div>
           <div className="-mx-2 flex flex-wrap">
             <Link href="/blog" className="inline-flex min-h-11 items-center px-2 hover:text-[var(--ink)]">Blog</Link>

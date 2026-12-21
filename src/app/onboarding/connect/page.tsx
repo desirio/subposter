@@ -55,7 +55,7 @@ export default function OnboardingConnectPage() {
       <OnboardingProgress currentStep={4} />
       <h1 className="serif mt-8 text-4xl font-medium tracking-[-0.01em]">Connect where you post</h1>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">
-        SubPoster only posts when you publish or schedule a draft. You can connect accounts later in Settings.
+        Desirio only posts when you publish or schedule a draft. You can connect accounts later in Settings.
       </p>
 
       {connected && connected in PLATFORM_INFO && (
@@ -93,7 +93,7 @@ export default function OnboardingConnectPage() {
       {error && <p role="alert" className="mt-4 text-sm text-bad">{error}</p>}
 
       <button type="button" onClick={finish} disabled={completing} className="btn btn-primary mt-8 w-full">
-        {completing ? 'Opening SubPoster…' : anyConnected ? 'Start writing' : 'Skip for now'}
+        {completing ? 'Opening Desirio…' : anyConnected ? 'Start writing' : 'Skip for now'}
       </button>
     </div>
   )
